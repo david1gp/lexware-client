@@ -3,8 +3,9 @@
   "version": "0.5.0",
   "scripts": {
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
-    "format": "biome format --write .",
-    "format:check": "biome format .",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script",
     "type-check": "bun --check",
     "check": "bun run format:check && bun run type-check && bun run test",
     "test": "bun run build && bun test",
@@ -24,17 +25,11 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@types/bun": "^1.4.4",
     "typescript": "^7.1.2"
   },
   "imports": {
     "#result": "@adaptive-ds/result"
-  },
-  "prettier": {
-    "semi": false,
-    "printWidth": 120,
-    "trailingComma": "all"
   },
   "type": "module",
   "main": "dist/index.js",
