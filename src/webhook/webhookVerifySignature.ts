@@ -1,7 +1,6 @@
 import { verify } from "node:crypto"
 import { webhookPublicKey } from "./webhookPublicKey.js"
 
-/** Verify the exact request bytes, without parsing or reserializing JSON. */
 export function webhookVerifySignature(
   rawBody: string | Uint8Array,
   signatureBase64: string,
